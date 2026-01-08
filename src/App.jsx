@@ -13,6 +13,7 @@ import {
   FaPalette
 } from 'react-icons/fa'
 import ColorfulTextField from './components/ColorfulTextField'
+import { generateSampleData } from './utils/generateSampleData'
 
 function App() {
   const [fields, setFields] = useState({
@@ -27,6 +28,8 @@ function App() {
     field9: 'Photography',
     field10: 'Blue'
   })
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [error, setError] = useState(null)
 
   const fieldConfig = [
     { id: 'field1', label: 'Name', color: '#FF6B6B', icon: FaUser },
@@ -48,9 +51,70 @@ function App() {
     }))
   }
 
+  const handleGenerate = async () => {
+    setIsGenerating(true)
+    setError(null)
+    try {
+      const newData = await generateSampleData()
+      setFields(newData)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setIsGenerating(false)
+    }
+  }
+
   return (
     <div style={{ padding: '40px', maxWidth: '1000px', margin: '0 auto' }}>
       <h1 style={{ textAlign: 'center', marginBottom: '30px' }}>Colorful Text Fields</h1>
+
+      <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+        <button
+          onClick={handleGenerate}
+          disabled={isGenerating}
+          style={{
+            padding: '12px 24px',
+            fontSize: '16px',
+            fontWeight: 'bold',
+            color: 'white',
+            background: isGenerating
+              ? '#999'
+              : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            border: 'none',
+            borderRadius: '5px',
+            cursor: isGenerating ? 'not-allowed' : 'pointer',
+            transition: 'all 0.3s ease',
+            opacity: isGenerating ? 0.7 : 1
+          }}
+          onMouseOver={(e) => {
+            if (!isGenerating) {
+              e.target.style.transform = 'translateY(-2px)'
+              e.target.style.boxShadow = '0 4px 12px rgba(102, 126, 234, 0.4)'
+            }
+          }}
+          onMouseOut={(e) => {
+            e.target.style.transform = 'translateY(0)'
+            e.target.style.boxShadow = 'none'
+          }}
+        >
+          {isGenerating ? 'Generating...' : '✨ Generate New Example'}
+        </button>
+
+        {error && (
+          <div style={{
+            marginTop: '15px',
+            padding: '12px 20px',
+            backgroundColor: '#fee',
+            color: '#c33',
+            borderRadius: '5px',
+            border: '1px solid #fcc',
+            maxWidth: '500px',
+            margin: '15px auto 0'
+          }}>
+            <strong>Error:</strong> {error}
+          </div>
+        )}
+      </div>
 
       {fieldConfig.map(({ id, label, color, icon }) => (
         <ColorfulTextField
