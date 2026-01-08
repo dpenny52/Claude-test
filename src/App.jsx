@@ -12,6 +12,7 @@ import {
   FaGamepad,
   FaPalette
 } from 'react-icons/fa'
+import ColorfulTextField from './components/ColorfulTextField'
 
 function App() {
   const [fields, setFields] = useState({
@@ -51,41 +52,16 @@ function App() {
     <div style={{ padding: '40px', maxWidth: '1000px', margin: '0 auto' }}>
       <h1 style={{ textAlign: 'center', marginBottom: '30px' }}>Colorful Text Fields</h1>
 
-      {fieldConfig.map(({ id, label, color, icon: Icon }) => (
-        <div key={id} style={{
-          display: 'flex',
-          alignItems: 'center',
-          marginBottom: '20px',
-          gap: '20px'
-        }}>
-          <div style={{ width: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon style={{ color: color, fontSize: '24px' }} />
-          </div>
-          <div style={{ minWidth: '120px' }}>
-            <label htmlFor={id} style={{ fontWeight: 'bold' }}>{label}:</label>
-          </div>
-          <input
-            id={id}
-            type="text"
-            value={fields[id]}
-            onChange={(e) => handleChange(id, e.target.value)}
-            style={{
-              padding: '10px',
-              fontSize: '16px',
-              border: `2px solid ${color}`,
-              borderRadius: '5px',
-              minWidth: '250px'
-            }}
-          />
-          <div style={{
-            color: color,
-            fontWeight: 'bold',
-            fontSize: '18px',
-            minWidth: '200px'
-          }}>
-            {fields[id]}
-          </div>
-        </div>
+      {fieldConfig.map(({ id, label, color, icon }) => (
+        <ColorfulTextField
+          key={id}
+          id={id}
+          label={label}
+          color={color}
+          icon={icon}
+          value={fields[id]}
+          onChange={(value) => handleChange(id, value)}
+        />
       ))}
     </div>
   )
