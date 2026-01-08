@@ -15,16 +15,16 @@ import {
 
 function App() {
   const [fields, setFields] = useState({
-    field1: '',
-    field2: '',
-    field3: '',
-    field4: '',
-    field5: '',
-    field6: '',
-    field7: '',
-    field8: '',
-    field9: '',
-    field10: ''
+    field1: 'John Doe',
+    field2: 'john.doe@example.com',
+    field3: '+1 (555) 123-4567',
+    field4: '123 Main Street',
+    field5: 'San Francisco',
+    field6: 'United States',
+    field7: 'Software Engineer',
+    field8: 'Tech Innovations Inc.',
+    field9: 'Photography',
+    field10: 'Blue'
   })
 
   const fieldConfig = [
@@ -58,8 +58,10 @@ function App() {
           marginBottom: '20px',
           gap: '20px'
         }}>
-          <div style={{ minWidth: '150px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ width: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Icon style={{ color: color, fontSize: '24px' }} />
+          </div>
+          <div style={{ minWidth: '120px' }}>
             <label htmlFor={id} style={{ fontWeight: 'bold' }}>{label}:</label>
           </div>
           <input
